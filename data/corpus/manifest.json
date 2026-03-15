@@ -1,0 +1,30 @@
+[
+  {
+    "id": "modified_kudryashov_method",
+    "title": "Application of modified Kudryashov method to some nonlinear evolution equations",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4899366/",
+    "note_file": "modified_kudryashov_method.md",
+    "tags": ["modified kudryashov", "logistic", "exact solutions", "auxiliary equation"]
+  },
+  {
+    "id": "critical_comments_methods",
+    "title": "Critical comments to the methods for finding exact solutions of nonlinear differential equations",
+    "source_url": "https://link.springer.com/article/10.1007/s11071-021-06528-5",
+    "note_file": "critical_comments_methods.md",
+    "tags": ["critical comments", "common errors", "exact solutions", "review"]
+  },
+  {
+    "id": "review_current_status",
+    "title": "Review and comments on the current status of finding exact solutions of nonlinear differential equations",
+    "source_url": "https://link.springer.com/article/10.1007/s10444-023-10060-8",
+    "note_file": "review_current_status.md",
+    "tags": ["review", "current status", "pitfalls", "exact solutions"]
+  },
+  {
+    "id": "traveling_wave_workflow",
+    "title": "Traveling-wave and simplest-equation workflow note",
+    "source_url": null,
+    "note_file": "traveling_wave_workflow.md",
+    "tags": ["traveling wave", "simplest equation", "workflow", "solver design"]
+  }
+]
