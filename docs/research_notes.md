@@ -15,8 +15,9 @@ For a first agentic system it is better to target scalar nonlinear PDEs that adm
 
 ## Suggested first method family
 
-- Logistic-function / modified Kudryashov method for Fisher/KPP-like fronts.
-- Tanh simplest-equation method for KdV-like solitary waves.
+- Modified Kudryashov logistic method for Fisher/KPP-like fronts.
+- General Riccati simplest-equation method for Burgers-like traveling waves.
+- Tanh / sech^2 simplest-equation method for KdV-like and mKdV-like solitary waves.
 
 ## Adjacent agentic research pattern
 
@@ -26,3 +27,9 @@ For a first agentic system it is better to target scalar nonlinear PDEs that adm
 ## Open-access method source used for the MVP corpus
 
 - Modified Kudryashov method overview: [PMC article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4899366/)
+
+## Code layout after refactor
+
+- `src/ai_emp/agent/`: LLM orchestration, prompts, graph runtime, tool handlers.
+- `src/ai_emp/solver/`: deterministic PDE reduction, balance, branch solving, family consolidation.
+- `src/ai_emp/knowledge/`: corpus loading and note ingestion.

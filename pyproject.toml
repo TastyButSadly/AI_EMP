@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ai-emp"
 version = "0.1.0"
@@ -5,13 +9,24 @@ description = "Agentic MVP for analytic PDE solution reports with deterministic 
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "langgraph>=0.6.0",
+    "langgraph-checkpoint-sqlite>=3.0.3",
     "pytest>=9.0.2",
     "sympy>=1.14.0",
 ]
 
 [project.scripts]
-ai-emp = "ai_emp.cli:main"
+ai-emp = "ai_emp.cli.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ai_emp.agent.prompts" = ["*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src", "."]

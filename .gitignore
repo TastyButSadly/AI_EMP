@@ -8,6 +8,7 @@ __pycache__/
 reports/
 results/
 tools/bin/
+tools/texlive/
 *.aux
 *.fdb_latexmk
 *.fls
