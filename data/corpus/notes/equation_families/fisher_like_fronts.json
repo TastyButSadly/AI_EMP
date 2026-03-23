@@ -1,0 +1,30 @@
+{
+  "equation_family_id": "fisher_like_fronts",
+  "summary": "Reaction-diffusion fronts with quadratic saturation are the canonical logistic-profile benchmark in the current solver scope.",
+  "signature_features": [
+    "second-order diffusion plus quadratic reaction",
+    "traveling-wave reduction to an autonomous second-order ODE",
+    "bounded monotone front expectations between equilibria"
+  ],
+  "wave_regimes": ["front-like"],
+  "preferred_methods_ranked": ["modified_kudryashov_logistic", "general_riccati", "tanh_sech2"],
+  "disfavored_methods": ["tanh_sech2"],
+  "typical_balances": [
+    "balance U'' against U^2 to justify a degree-2 finite profile rather than importing the degree window without explanation",
+    "retain the wave-speed branch explicitly in the algebraic system"
+  ],
+  "parameter_patterns": [
+    "real-valued wave speed branches should be reported explicitly",
+    "stationary branches may exist but should not outrank propagating fronts"
+  ],
+  "canonical_examples": ["Fisher/KPP"],
+  "pitfalls": [
+    "treating stationary sign-changing branches as fronts",
+    "presenting equivalent logistic rewrites as new families"
+  ],
+  "evidence_snippets": [
+    "Ablowitz-Zeppetella style Fisher fronts are the canonical benchmark for a bounded monotone logistic wave.",
+    "A bounded monotone front strongly favors a logistic auxiliary function over a dispersive tanh profile.",
+    "A degree-2 balance is typical when diffusion competes with quadratic saturation, but the trace should still show the actual balance argument."
+  ]
+}

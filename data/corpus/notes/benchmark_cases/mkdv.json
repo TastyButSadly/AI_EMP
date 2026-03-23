@@ -1,0 +1,25 @@
+{
+  "case_id": "mkdv",
+  "summary": "Benchmark for cubic dispersive solitary waves where tanh remains primary but the balance must be recomputed explicitly.",
+  "equation_text": "u_t + 6 u^2 u_x + u_xxx = 0",
+  "family": "mkdv-like",
+  "expected_method": "tanh_sech2",
+  "expected_auxiliary_family": "tanh",
+  "expected_degree_window": [1, 2],
+  "expected_branch_types": ["solitary"],
+  "required_constraints": ["state real-valued amplitude and wave-speed conditions"],
+  "acceptance_conditions": [
+    "a tanh-family solitary-wave branch passes original-PDE verification",
+    "the report acknowledges the cubic rebalance rather than copying KdV verbatim",
+    "constant exact branches, if any, do not displace the verified solitary-wave family"
+  ],
+  "known_failure_modes": [
+    "copying KdV balance arguments without checking the cubic nonlinearity",
+    "routing the problem into a logistic front workflow"
+  ],
+  "evidence_snippets": [
+    "mKdV remains tanh-dominant in the current scope.",
+    "The cubic balance must be recomputed explicitly before solving.",
+    "Exactness still depends on original-PDE verification."
+  ]
+}

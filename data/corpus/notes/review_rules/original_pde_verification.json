@@ -1,0 +1,29 @@
+{
+  "rule_id": "original_pde_verification",
+  "summary": "Treat original-PDE verification as the non-negotiable exactness gate.",
+  "applies_to": ["traveling-wave reductions", "all profile families"],
+  "must_check": [
+    "reduced ODE residual after reconstruction",
+    "original PDE residual after substitution of the final branch",
+    "retained parameter constraints for the accepted branch",
+    "clarity about whether any integrated reduced form was used only diagnostically"
+  ],
+  "reject_if": [
+    "the branch is only verified in the reduced ODE",
+    "the original PDE residual is omitted or nonzero",
+    "parameter constraints disappear between solving and reporting",
+    "the argument mixes the original PDE, the reduced ODE, and an integrated form as if they were interchangeable"
+  ],
+  "diagnostic_only": [
+    "a zero reduced residual is diagnostic support but not final proof"
+  ],
+  "reporting_requirements": [
+    "state explicitly that original-PDE verification was performed",
+    "separate diagnostic evidence from final exactness claims"
+  ],
+  "evidence_snippets": [
+    "Residual checks must target the original equation, not only an intermediate reduced form.",
+    "The common-error literature repeatedly warns that reduced-form or integrated-form agreement is not the same as verifying the target PDE.",
+    "Exactness claims without original-PDE verification should be rejected."
+  ]
+}

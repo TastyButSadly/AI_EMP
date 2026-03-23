@@ -1,0 +1,9 @@
+skill_id: tanh
+version: 1
+description: Tanh front-solving skill for cubic reaction-diffusion traveling waves such as Newell-Whitehead / Allen-Cahn type equations.
+kind: solving
+preferred_method_id: tanh_sech2
+allowed_tools:
+  - reduce_traveling_wave
+  - balance_profile_method
+  - run_profile_method

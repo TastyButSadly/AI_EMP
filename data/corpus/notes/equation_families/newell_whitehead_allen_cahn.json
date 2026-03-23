@@ -1,0 +1,31 @@
+{
+  "equation_family_id": "newell_whitehead_allen_cahn",
+  "summary": "Cubic reaction-diffusion fronts of Newell-Whitehead / Allen-Cahn type often align better with tanh-symmetric finite profiles than with a purely logistic scaffold.",
+  "signature_features": [
+    "reaction-diffusion structure with a cubic reaction term",
+    "traveling-wave reductions that preserve tanh-symmetric front behavior",
+    "front-like branches may coexist with stationary branches"
+  ],
+  "wave_regimes": ["front-like"],
+  "preferred_methods_ranked": ["tanh_sech2", "modified_kudryashov_logistic", "general_riccati"],
+  "disfavored_methods": ["general_riccati", "modified_kudryashov_logistic"],
+  "typical_balances": [
+    "recompute the finite-profile degree because cubic reaction terms can change the logistic intuition",
+    "prefer tanh-symmetric front branches when the algebra supports them cleanly"
+  ],
+  "parameter_patterns": [
+    "track admissible real branches explicitly",
+    "do not conflate stationary cubic fronts with propagating ones"
+  ],
+  "canonical_examples": ["Newell-Whitehead", "Allen-Cahn"],
+  "pitfalls": [
+    "forcing a logistic interpretation when tanh symmetry is stronger",
+    "treating cubic-front stationary branches as primary solutions",
+    "copying Fisher/KPP wave-speed intuition into a cubic front without a fresh derivation"
+  ],
+  "evidence_snippets": [
+    "Newell-Whitehead / Allen-Cahn type cubic fronts often align with tanh symmetry better than with a logistic scaffold.",
+    "The literature on Newell-Whitehead exact traveling waves treats cubic fronts as a fresh balance problem, not as a trivial extension of Fisher/KPP.",
+    "The selected front branch still needs original-PDE verification."
+  ]
+}

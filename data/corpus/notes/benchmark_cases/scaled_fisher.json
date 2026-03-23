@@ -1,0 +1,25 @@
+{
+  "case_id": "scaled_fisher",
+  "summary": "Scaled Fisher benchmark that should preserve the same logistic method choice while keeping scaling parameters explicit.",
+  "equation_text": "u_t = 3 u_xx + 2 u - 2 u^2",
+  "family": "scaled-fisher-like",
+  "expected_method": "modified_kudryashov_logistic",
+  "expected_auxiliary_family": "logistic",
+  "expected_degree_window": [2, 2],
+  "expected_branch_types": ["front", "stationary"],
+  "required_constraints": ["retain coefficient scaling in the branch conditions"],
+  "acceptance_conditions": [
+    "the representative verified family still belongs to the logistic front class",
+    "coefficient scaling remains visible in the accepted branch description",
+    "constant equilibria may be preserved in audit without displacing the scaled front family"
+  ],
+  "known_failure_modes": [
+    "changing method family without structural justification",
+    "dropping scaling constants from the report"
+  ],
+  "evidence_snippets": [
+    "Scaling the Fisher coefficients does not by itself change the preferred family.",
+    "The accepted branch should still read as a logistic front after verification.",
+    "Parameter scaling belongs in the final constraint set."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "method_id": "modified_kudryashov_logistic",
+  "goal": "Choose a bounded logistic-profile ansatz for front-type traveling-wave reductions and carry it through deterministic verification.",
+  "use_when": [
+    "reaction-diffusion equations produce bounded monotone front expectations",
+    "the reduced ODE balances a second derivative against a quadratic reaction term",
+    "the target family should preserve a logistic transition between equilibria and keep constant equilibria visible"
+  ],
+  "avoid_when": [
+    "third-order dispersive balances dominate the reduced equation",
+    "the profile is primarily solitary-wave rather than monotone-front",
+    "Newell-Whitehead / Allen-Cahn cubic fronts show a cleaner tanh symmetry"
+  ],
+  "required_preconditions": [
+    "traveling-wave reduction is admissible",
+    "front-like behavior is structurally plausible",
+    "a real-valued finite polynomial in a logistic auxiliary function is admissible"
+  ],
+  "preferred_equation_classes": ["reaction-diffusion", "fisher-like", "scaled-fisher-like"],
+  "expected_wave_behaviors": ["front-like"],
+  "reduction_requirements": [
+    "reduce the PDE to an autonomous ODE in U(z)",
+    "keep the wave-speed parameter explicit before solving"
+  ],
+  "balance_strategy": [
+    "match U'' against the dominant quadratic reaction term and record the balance as a justification rather than a hidden default",
+    "prefer a degree-2 ansatz unless the balance window proves otherwise"
+  ],
+  "ansatz_template": [
+    "use U(z)=A0+A1 Q+A2 Q^2 with Q' = alpha Q (1-Q)",
+    "solve the induced algebraic compatibility system for coefficients, alpha, and c"
+  ],
+  "parameter_regimes": [
+    "record admissible real alpha and wave-speed branches",
+    "report stationary branches separately from propagating fronts"
+  ],
+  "execution_steps": [
+    "inspect the equation and confirm reaction-diffusion / front structure",
+    "perform the traveling-wave reduction",
+    "derive the degree window from dominant balance",
+    "run the logistic profile solver and verify both reduced and original residuals"
+  ],
+  "expected_solver_artifacts": [
+    "traveling-wave reduction record",
+    "dominant-balance recommendation",
+    "verified front-family branch table"
+  ],
+  "verification_checklist": [
+    "R_ODE = 0 is necessary but not sufficient",
+    "R_PDE = 0 is the acceptance gate",
+    "constant equilibria may be exact branches but should not be promoted to propagating fronts",
+    "duplicate logistic rewrites must be collapsed after verification"
+  ],
+  "common_failure_modes": [
+    "claiming a front from a sign-changing or stationary branch",
+    "using the logistic ansatz for a dispersive solitary-wave problem",
+    "dropping wave-speed constraints from the final report",
+    "treating the Fisher front speed or logistic balance as a universal theorem for every quadratic reaction-diffusion equation"
+  ],
+  "pivot_signals": [
+    "no verified nontrivial family after a full logistic run",
+    "retrieved family guidance says the problem is dispersive or tanh-dominant"
+  ],
+  "reporting_rules": [
+    "identify the representative front branch separately from stationary branches",
+    "state all parameter constraints and rejected branches explicitly"
+  ],
+  "evidence_snippets": [
+    "Ablowitz-Zeppetella style Fisher fronts are the canonical benchmark for bounded monotone logistic waves.",
+    "In the modified method of simplest equation, the degree window should follow the dominant balance instead of being copied mechanically across equations.",
+    "Original-PDE verification decides whether the recovered front is exact, while constant equilibria should stay visible as separate exact branches."
+  ]
+}

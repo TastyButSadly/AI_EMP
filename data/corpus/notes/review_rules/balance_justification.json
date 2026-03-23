@@ -1,0 +1,28 @@
+{
+  "rule_id": "balance_justification",
+  "summary": "Require an explicit dominant-balance rationale before committing to a profile degree window.",
+  "applies_to": ["profile selection", "ansatz degree choice"],
+  "must_check": [
+    "the degree window is explained by a balance rule",
+    "the chosen profile family matches the structural balance",
+    "fallback windows are labeled as heuristic when no clean equality is found",
+    "copied degree windows from adjacent benchmark equations are rejected unless the dominant terms really match"
+  ],
+  "reject_if": [
+    "the degree is effectively hard-coded",
+    "the balance argument is absent from the solver trace",
+    "the selected profile ignores a stronger structurally supported family"
+  ],
+  "diagnostic_only": [
+    "a conservative fallback window is diagnostic guidance, not a theorem"
+  ],
+  "reporting_requirements": [
+    "state the dominant terms that drove the selected degree window",
+    "record uncertainty if the balance did not yield a stable equality"
+  ],
+  "evidence_snippets": [
+    "The degree window should come from a rule, not from a hidden constant in code.",
+    "The simplest-equation literature treats the balance step as a derivation aid, not as permission to reuse a degree window blindly across different nonlinearities.",
+    "A fallback degree window must be reported as heuristic rather than exact theory."
+  ]
+}

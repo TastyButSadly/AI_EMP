@@ -1,0 +1,74 @@
+{
+  "method_id": "tanh_sech2",
+  "goal": "Use a tanh / sech^2 finite-profile ansatz for solitary-wave or tanh-symmetric front reductions.",
+  "use_when": [
+    "KdV-like or mKdV-like dispersive balances are present",
+    "a solitary-wave branch is expected",
+    "Newell-Whitehead / Allen-Cahn type fronts exhibit tanh symmetry more cleanly than logistic structure"
+  ],
+  "avoid_when": [
+    "a Burgers-like shock structure favors Riccati",
+    "a Fisher-like logistic front has stronger monotone-front evidence",
+    "the reduced equation lacks a defensible finite tanh-profile degree window"
+  ],
+  "required_preconditions": [
+    "traveling-wave reduction is admissible",
+    "solitary-like or tanh-symmetric behavior is structurally plausible",
+    "a real-valued tanh / sech^2 branch is admissible"
+  ],
+  "preferred_equation_classes": ["kdv-like", "mkdv-like", "newell-whitehead"],
+  "expected_wave_behaviors": ["solitary-like", "front-like"],
+  "reduction_requirements": [
+    "retain the dispersive order of the reduced ODE explicitly",
+    "match the selected profile to the dominant-balance outcome"
+  ],
+  "balance_strategy": [
+    "for KdV-like balances, compare U''' against U U'",
+    "for mKdV-like balances, recompute explicitly because cubic nonlinearities change the window",
+    "for cubic reaction-diffusion fronts, prefer a fresh tanh-symmetric balance argument over copied Fisher-style intuition"
+  ],
+  "ansatz_template": [
+    "use a polynomial in Y(z) with Y' = alpha (1-Y^2)",
+    "interpret sech^2 branches as derivatives or quadratic transforms of tanh profiles only after verification"
+  ],
+  "parameter_regimes": [
+    "record reality conditions for alpha and wave speed",
+    "mark stationary branches separately from propagating solitary waves"
+  ],
+  "execution_steps": [
+    "confirm dispersive or tanh-symmetric structure from the equation features",
+    "reduce to a traveling-wave ODE",
+    "derive the degree window from dominant balance",
+    "run the tanh / sech^2 solver and verify the original PDE residual"
+  ],
+  "expected_solver_artifacts": [
+    "dispersive reduction record",
+    "balance recommendation tied to derivative order",
+    "verified solitary-wave or tanh-front branches"
+  ],
+  "verification_checklist": [
+    "keep the reduced ODE and original PDE checks separate",
+    "record admissible real parameter ranges",
+    "treat constant exact equilibria as audit-visible but not as solitary-wave success",
+    "collapse equivalent tanh / sech^2 rewrites after exact verification"
+  ],
+  "common_failure_modes": [
+    "using tanh for a shock-dominated Riccati problem without justification",
+    "treating logistic and tanh front representations as different exact families",
+    "failing to explain the selected degree window for higher-order dispersive equations",
+    "copying the KdV degree argument into mKdV or cubic reaction-diffusion problems without recomputing the balance"
+  ],
+  "pivot_signals": [
+    "the retrieved benchmark is Fisher-like with a stronger logistic match",
+    "the tanh run produced no verified nontrivial family"
+  ],
+  "reporting_rules": [
+    "state whether the accepted branch is solitary-like, front-like, or stationary",
+    "report equivalent tanh and sech^2 branches as a single verified family when appropriate"
+  ],
+  "evidence_snippets": [
+    "The extended tanh-function literature makes KdV-like solitary waves a canonical sech^2 / tanh benchmark.",
+    "Newell-Whitehead / Allen-Cahn cubic fronts often align with tanh symmetry better than with a logistic scaffold.",
+    "Verification in the original PDE is still the final acceptance test, and equivalent tanh / sech^2 rewrites should not be reported as different families."
+  ]
+}

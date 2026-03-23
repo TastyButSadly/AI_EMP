@@ -1,0 +1,25 @@
+{
+  "case_id": "generalized_fisher",
+  "summary": "Generalized Fisher benchmark with explicit diffusion and reaction coefficients; the accepted family should remain a logistic front rather than a new method class.",
+  "equation_text": "Eq(Derivative(u(x,t), t), 2*Derivative(u(x,t), x, 2) + 3*u(x,t) - 3*u(x,t)**2)",
+  "family": "fisher-like",
+  "expected_method": "modified_kudryashov_logistic",
+  "expected_auxiliary_family": "logistic",
+  "expected_degree_window": [2, 2],
+  "expected_branch_types": ["front", "stationary"],
+  "required_constraints": ["retain coefficient scaling in the accepted branch conditions"],
+  "acceptance_conditions": [
+    "the representative verified family remains a logistic front after coefficient scaling",
+    "the accepted branch keeps diffusion, reaction, and wave-speed parameters explicit",
+    "constant equilibria may remain audit-visible without displacing the generalized front family"
+  ],
+  "known_failure_modes": [
+    "changing method family without structural justification",
+    "dropping coefficient scaling from the reported constraints"
+  ],
+  "evidence_snippets": [
+    "Coefficient-rich Fisher variants should still route through the logistic playbook when the front structure is preserved.",
+    "Scaling parameters belong in the accepted constraint set.",
+    "The generalized front must still be verified in the original PDE."
+  ]
+}

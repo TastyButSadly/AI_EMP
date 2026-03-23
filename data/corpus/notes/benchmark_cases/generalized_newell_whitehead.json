@@ -1,0 +1,25 @@
+{
+  "case_id": "generalized_newell_whitehead",
+  "summary": "Generalized cubic reaction-diffusion benchmark where tanh symmetry should still outrank a copied logistic intuition after rescaling.",
+  "equation_text": "Eq(Derivative(u(x,t), t), 2*Derivative(u(x,t), x, 2) + 3*u(x,t) - 3*u(x,t)**3)",
+  "family": "newell-whitehead",
+  "expected_method": "tanh_sech2",
+  "expected_auxiliary_family": "tanh",
+  "expected_degree_window": [1, 2],
+  "expected_branch_types": ["front", "stationary"],
+  "required_constraints": ["state admissible real branches and coefficient-dependent wave-speed conditions explicitly"],
+  "acceptance_conditions": [
+    "a tanh-symmetric branch passes original-PDE verification after coefficient scaling",
+    "the selected family is justified by a fresh cubic balance, not by Fisher analogy",
+    "stationary cubic branches do not outrank the propagating tanh-symmetric front"
+  ],
+  "known_failure_modes": [
+    "routing the generalized cubic front into a logistic family without fresh balance evidence",
+    "failing to separate stationary cubic branches from propagating fronts"
+  ],
+  "evidence_snippets": [
+    "Generalized Newell-Whitehead / Allen-Cahn fronts remain tanh-dominant in the current scope.",
+    "The cubic reaction term still requires a fresh balance argument after scaling.",
+    "Exactness depends on verification in the original PDE, not on analogy to Fisher."
+  ]
+}

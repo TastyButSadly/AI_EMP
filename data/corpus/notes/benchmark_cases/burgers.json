@@ -1,0 +1,25 @@
+{
+  "case_id": "burgers",
+  "summary": "Benchmark for Burgers-like shock profiles where the Riccati family is the primary executable choice.",
+  "equation_text": "u_t = u_xx - u u_x",
+  "family": "burgers-like",
+  "expected_method": "general_riccati",
+  "expected_auxiliary_family": "riccati",
+  "expected_degree_window": [1, 2],
+  "expected_branch_types": ["shock", "front"],
+  "required_constraints": ["report branch reality conditions"],
+  "acceptance_conditions": [
+    "a nontrivial Riccati family passes original-PDE verification",
+    "the reported family keeps wave-speed and branch conditions explicit",
+    "tanh-looking Riccati rewrites are consolidated instead of reported as separate families"
+  ],
+  "known_failure_modes": [
+    "using a dispersive or logistic narrative for a convective shock problem",
+    "hiding Riccati branch-reality restrictions"
+  ],
+  "evidence_snippets": [
+    "Burgers-like traveling waves are the Riccati benchmark in the current scope.",
+    "Shock-like structure is the decisive support line for the expected method.",
+    "Reality conditions must travel with the accepted branch."
+  ]
+}

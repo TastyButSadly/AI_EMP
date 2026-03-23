@@ -1,0 +1,31 @@
+{
+  "equation_family_id": "burgers_like_traveling_waves",
+  "summary": "Burgers-like traveling waves are the default Riccati benchmark in the current solver scope because convective-diffusive balance naturally supports shock-like profile families.",
+  "signature_features": [
+    "convective-diffusive traveling-wave reduction",
+    "shock-like or monotone transition profiles",
+    "low-degree Riccati-compatible auxiliary structure"
+  ],
+  "wave_regimes": ["shock-like", "front-like"],
+  "preferred_methods_ranked": ["general_riccati", "tanh_sech2", "modified_kudryashov_logistic"],
+  "disfavored_methods": ["modified_kudryashov_logistic"],
+  "typical_balances": [
+    "balance the dominant derivative with the convective nonlinearity",
+    "keep a conservative low-degree window if the exact equality is ambiguous"
+  ],
+  "parameter_patterns": [
+    "real branch and wave-speed conditions should remain explicit",
+    "shock orientation should not be inferred without verification",
+    "tanh-looking closed forms can still belong to the Riccati family and should not be rerouted automatically"
+  ],
+  "canonical_examples": ["Burgers"],
+  "pitfalls": [
+    "using a dispersive tanh narrative for a convective shock problem",
+    "dropping Riccati discriminant conditions from the final branch"
+  ],
+  "evidence_snippets": [
+    "Burgers-like traveling waves are a natural fit for Riccati auxiliary profiles.",
+    "Shock-like convective-diffusive structure is stronger evidence for Riccati than for a purely logistic or dispersive tanh choice.",
+    "Discriminant and branch-reality conditions remain part of the exact solution claim, even when the canonical Riccati branch is written in tanh form."
+  ]
+}

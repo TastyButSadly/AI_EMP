@@ -1,0 +1,9 @@
+skill_id: riccati
+version: 1
+description: Riccati shock-solving skill for Burgers-like and mixed convective-diffusive traveling waves.
+kind: solving
+preferred_method_id: general_riccati
+allowed_tools:
+  - reduce_traveling_wave
+  - balance_profile_method
+  - run_profile_method

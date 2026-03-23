@@ -1,0 +1,25 @@
+{
+  "case_id": "generalized_mkdv",
+  "summary": "Generalized cubic dispersive benchmark where tanh remains primary but the coefficient scaling must remain visible in the accepted solitary-wave branch.",
+  "equation_text": "Eq(Derivative(u(x,t), t), 12*u(x,t)**2*Derivative(u(x,t), x) - 2*Derivative(u(x,t), x, 3))",
+  "family": "mkdv-like",
+  "expected_method": "tanh_sech2",
+  "expected_auxiliary_family": "tanh",
+  "expected_degree_window": [1, 2],
+  "expected_branch_types": ["solitary"],
+  "required_constraints": ["state coefficient-dependent amplitude and wave-speed conditions explicitly"],
+  "acceptance_conditions": [
+    "a tanh-family solitary-wave branch passes original-PDE verification after coefficient scaling",
+    "the report acknowledges the cubic rebalance rather than copying KdV verbatim",
+    "the accepted family retains the generalized dispersive coefficients in its constraints"
+  ],
+  "known_failure_modes": [
+    "copying KdV balance arguments without checking the generalized cubic nonlinearity",
+    "routing the problem into a logistic front workflow"
+  ],
+  "evidence_snippets": [
+    "Generalized mKdV remains tanh-dominant in the current scope.",
+    "The cubic balance still has to be recomputed explicitly after scaling.",
+    "Exactness depends on verification in the original PDE, not only on the reduced ODE."
+  ]
+}

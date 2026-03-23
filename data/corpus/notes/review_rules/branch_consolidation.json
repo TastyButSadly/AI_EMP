@@ -1,0 +1,27 @@
+{
+  "rule_id": "branch_consolidation",
+  "summary": "Collapse equivalent raw branches only after exact verification, and keep rejected or stationary branches visible.",
+  "applies_to": ["all verified branch tables", "family consolidation"],
+  "must_check": [
+    "raw branches are preserved before consolidation",
+    "equivalent rewrites are merged only after exact verification",
+    "stationary, constant, and trivial branches remain explicitly labeled"
+  ],
+  "reject_if": [
+    "equivalent expressions are presented as distinct new exact families",
+    "parameter restrictions vanish during consolidation",
+    "stationary or constant exact branches are silently discarded from audit"
+  ],
+  "diagnostic_only": [
+    "raw branch count is diagnostic; unique verified family count is the reporting unit"
+  ],
+  "reporting_requirements": [
+    "record how many raw verified branches collapsed into each reported family",
+    "state why stationary, constant, or sign-changing branches were deprioritized"
+  ],
+  "evidence_snippets": [
+    "Equivalent raw branches should not be advertised as distinct exact solutions.",
+    "The common-error literature treats disguised rewrites as a primary failure mode of exact-solution papers.",
+    "Constant and stationary exact branches should remain visible even when they are not selected as the primary wave family."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "case_id": "newell_whitehead",
+  "summary": "Benchmark for cubic reaction-diffusion fronts where tanh symmetry should outrank a copied Fisher-style logistic heuristic.",
+  "equation_text": "u_t = u_xx + u - u^3",
+  "family": "newell-whitehead",
+  "expected_method": "tanh_sech2",
+  "expected_auxiliary_family": "tanh",
+  "expected_degree_window": [1, 2],
+  "expected_branch_types": ["front", "stationary"],
+  "required_constraints": ["state admissible real branches explicitly"],
+  "acceptance_conditions": [
+    "a tanh-symmetric branch passes original-PDE verification",
+    "the selected family is not justified solely by Fisher-like analogy",
+    "stationary or constant cubic branches do not outrank the propagating tanh-symmetric front"
+  ],
+  "known_failure_modes": [
+    "routing the cubic front into a logistic family without fresh balance evidence",
+    "failing to separate stationary cubic branches from propagating fronts"
+  ],
+  "evidence_snippets": [
+    "Newell-Whitehead / Allen-Cahn cubic fronts are the tanh benchmark in the current scope.",
+    "The cubic reaction term requires a fresh balance argument, not a copied Fisher heuristic.",
+    "The accepted family should be exactly verified in the original PDE."
+  ]
+}

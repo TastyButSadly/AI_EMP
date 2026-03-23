@@ -1,0 +1,25 @@
+{
+  "case_id": "generalized_burgers",
+  "summary": "Generalized Burgers benchmark with explicit convective and diffusive coefficients; the accepted family should remain Riccati rather than drift into a dispersive narrative.",
+  "equation_text": "Eq(Derivative(u(x,t), t), 3*Derivative(u(x,t), x, 2) - 2*u(x,t)*Derivative(u(x,t), x))",
+  "family": "burgers-like",
+  "expected_method": "general_riccati",
+  "expected_auxiliary_family": "riccati",
+  "expected_degree_window": [1, 2],
+  "expected_branch_types": ["shock", "front"],
+  "required_constraints": ["report wave-speed and Riccati branch-reality conditions with coefficients intact"],
+  "acceptance_conditions": [
+    "a nontrivial Riccati family passes original-PDE verification for the generalized coefficients",
+    "the reported family keeps convective, diffusive, and branch conditions explicit",
+    "tanh-looking Riccati rewrites are consolidated instead of reported as separate families"
+  ],
+  "known_failure_modes": [
+    "using a dispersive or front-logistic narrative for a convective shock problem",
+    "hiding coefficient-dependent Riccati branch restrictions"
+  ],
+  "evidence_snippets": [
+    "Coefficient-rich Burgers reductions should still favor the Riccati auxiliary law when shock structure is preserved.",
+    "Shock-like structure remains the decisive support line for the expected method.",
+    "Reality conditions must stay attached to the accepted branch."
+  ]
+}

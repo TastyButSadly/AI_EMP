@@ -1,0 +1,30 @@
+{
+  "equation_family_id": "scaled_fisher_like_fronts",
+  "summary": "Scaled Fisher-like equations preserve the same front structure as Fisher/KPP and should generally inherit the same logistic playbook unless the scaling introduces a genuine structural change.",
+  "signature_features": [
+    "reaction-diffusion front structure survives coefficient scaling",
+    "the reduced ODE still balances second-order diffusion against a quadratic reaction term",
+    "monotone front branches remain the primary target"
+  ],
+  "wave_regimes": ["front-like"],
+  "preferred_methods_ranked": ["modified_kudryashov_logistic", "general_riccati", "tanh_sech2"],
+  "disfavored_methods": ["tanh_sech2"],
+  "typical_balances": [
+    "reuse the Fisher-like degree-2 balance unless the coefficients change the dominant orders",
+    "scale parameters should remain visible in the solved algebraic branch"
+  ],
+  "parameter_patterns": [
+    "scaling constants may alter admissible wave speeds",
+    "branch comparisons should keep the scaled coefficients explicit"
+  ],
+  "canonical_examples": ["scaled Fisher"],
+  "pitfalls": [
+    "dropping coefficient scaling from the reported branch constraints",
+    "changing method families solely because the coefficients were rescaled"
+  ],
+  "evidence_snippets": [
+    "Coefficient scaling alone does not justify abandoning the Fisher-like logistic workflow.",
+    "Scaled Fisher-like fronts remain front-dominated rather than dispersive unless the scaling changes the dominant orders.",
+    "Wave-speed and scaling constraints should be carried into the final report."
+  ]
+}

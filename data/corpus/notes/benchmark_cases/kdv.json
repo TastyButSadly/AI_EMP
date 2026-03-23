@@ -1,0 +1,25 @@
+{
+  "case_id": "kdv",
+  "summary": "Benchmark for dispersive solitary waves where a tanh / sech^2 degree-2 profile should be recovered.",
+  "equation_text": "u_t + 6 u u_x + u_xxx = 0",
+  "family": "kdv-like",
+  "expected_method": "tanh_sech2",
+  "expected_auxiliary_family": "tanh",
+  "expected_degree_window": [2, 2],
+  "expected_branch_types": ["solitary"],
+  "required_constraints": ["retain real-valued wave-speed and amplitude conditions"],
+  "acceptance_conditions": [
+    "the representative verified family is solitary-like",
+    "the selected family is consistent with the third-order dispersive balance",
+    "constant exact branches, if any, remain audit-visible without being promoted to solitary-wave success"
+  ],
+  "known_failure_modes": [
+    "using a logistic front workflow for a dispersive solitary wave",
+    "ignoring the third-order balance when choosing the degree window"
+  ],
+  "evidence_snippets": [
+    "KdV is the default tanh / sech^2 benchmark in the current scope.",
+    "The accepted family should be solitary-like and exactly verified.",
+    "A degree-2 tanh-profile balance is the expected baseline."
+  ]
+}

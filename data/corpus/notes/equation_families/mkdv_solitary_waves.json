@@ -1,0 +1,30 @@
+{
+  "equation_family_id": "mkdv_solitary_waves",
+  "summary": "mKdV-like dispersive reductions remain tanh-dominant, but the cubic nonlinearity requires explicit rebalance rather than blind reuse of KdV degree heuristics.",
+  "signature_features": [
+    "third-order dispersive balance with cubic nonlinearity",
+    "solitary-wave expectations after traveling-wave reduction",
+    "tanh-profile finite ansatz remains the primary executable family"
+  ],
+  "wave_regimes": ["solitary-like"],
+  "preferred_methods_ranked": ["tanh_sech2", "general_riccati", "modified_kudryashov_logistic"],
+  "disfavored_methods": ["modified_kudryashov_logistic"],
+  "typical_balances": [
+    "recompute the degree window explicitly because cubic nonlinearity changes the balance",
+    "keep the dispersive derivative order and nonlinear degree visible in the reasoning"
+  ],
+  "parameter_patterns": [
+    "track admissible real branches explicitly",
+    "do not overgeneralize KdV balance conclusions to the cubic case"
+  ],
+  "canonical_examples": ["mKdV"],
+  "pitfalls": [
+    "copying the KdV balance rule without checking the cubic term",
+    "routing a cubic dispersive problem into a logistic front workflow"
+  ],
+  "evidence_snippets": [
+    "mKdV-like balances still favor tanh profiles, but the cubic term changes the balance details.",
+    "A logistic front playbook is not the right default for mKdV solitary waves.",
+    "Original-PDE verification remains the acceptance gate after the cubic rebalance, and the KdV degree window should not be copied verbatim."
+  ]
+}

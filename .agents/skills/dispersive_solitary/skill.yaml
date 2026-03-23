@@ -1,0 +1,9 @@
+skill_id: dispersive_solitary
+version: 1
+description: Dispersive solitary-wave skill for KdV-like and mKdV-like third-order traveling-wave reductions.
+kind: solving
+preferred_method_id: tanh_sech2
+allowed_tools:
+  - reduce_traveling_wave
+  - balance_profile_method
+  - run_profile_method

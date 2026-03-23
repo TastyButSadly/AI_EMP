@@ -1,0 +1,30 @@
+{
+  "equation_family_id": "kdv_solitary_waves",
+  "summary": "KdV-like dispersive reductions favor tanh / sech^2 finite profiles and should not be routed into a logistic front workflow.",
+  "signature_features": [
+    "third-order dispersive balance",
+    "solitary-wave expectations after traveling-wave reduction",
+    "finite tanh / sech^2 profile structure"
+  ],
+  "wave_regimes": ["solitary-like"],
+  "preferred_methods_ranked": ["tanh_sech2", "general_riccati", "modified_kudryashov_logistic"],
+  "disfavored_methods": ["modified_kudryashov_logistic"],
+  "typical_balances": [
+    "balance U''' against U U' to justify a degree-2 profile",
+    "retain dispersive derivative order explicitly in the reasoning"
+  ],
+  "parameter_patterns": [
+    "track real-valued amplitude and wave-speed regimes",
+    "distinguish solitary-wave branches from stationary artifacts"
+  ],
+  "canonical_examples": ["KdV"],
+  "pitfalls": [
+    "forcing a front-oriented logistic interpretation onto a dispersive solitary wave",
+    "ignoring the third-order structure when selecting the ansatz family"
+  ],
+  "evidence_snippets": [
+    "Third-order dispersive balances strongly favor tanh / sech^2 families.",
+    "The logistic family is a poor default for KdV-like solitary waves.",
+    "The extended tanh-function literature makes a degree-2 tanh / sech^2 profile the standard KdV benchmark in the current scope."
+  ]
+}

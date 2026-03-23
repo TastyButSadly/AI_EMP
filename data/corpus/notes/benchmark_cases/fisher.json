@@ -1,0 +1,25 @@
+{
+  "case_id": "fisher",
+  "summary": "Canonical benchmark for the logistic playbook: a reaction-diffusion front with a degree-2 logistic profile.",
+  "equation_text": "u_t = u_xx + u - u^2",
+  "family": "fisher-like",
+  "expected_method": "modified_kudryashov_logistic",
+  "expected_auxiliary_family": "logistic",
+  "expected_degree_window": [2, 2],
+  "expected_branch_types": ["front", "stationary"],
+  "required_constraints": ["report the wave-speed branch explicitly"],
+  "acceptance_conditions": [
+    "at least one nontrivial propagating branch passes original-PDE verification",
+    "the representative family is front-like rather than stationary",
+    "constant equilibria may be present but should remain separate from the accepted propagating front family"
+  ],
+  "known_failure_modes": [
+    "stationary sign-changing branches misreported as fronts",
+    "duplicate logistic rewrites not collapsed"
+  ],
+  "evidence_snippets": [
+    "Fisher/KPP is the canonical logistic benchmark in the current scope.",
+    "The accepted family should be front-like and exactly verified in the original PDE.",
+    "A degree-2 logistic ansatz is the expected baseline, while constant equilibria should stay visible as exact but non-front branches."
+  ]
+}

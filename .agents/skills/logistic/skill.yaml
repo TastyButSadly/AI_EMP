@@ -1,0 +1,9 @@
+skill_id: logistic
+version: 1
+description: Logistic front-solving skill for Fisher / KPP and related quadratic reaction-diffusion traveling waves.
+kind: solving
+preferred_method_id: modified_kudryashov_logistic
+allowed_tools:
+  - reduce_traveling_wave
+  - balance_profile_method
+  - run_profile_method

@@ -1,0 +1,25 @@
+{
+  "case_id": "kdv_burgers",
+  "summary": "Mixed dissipative-dispersive benchmark where a verified tanh-family traveling wave should survive the added diffusive term without collapsing into a purely Burgers narrative.",
+  "equation_text": "Eq(Derivative(u(x,t), t), Derivative(u(x,t), x, 2) - 6*u(x,t)*Derivative(u(x,t), x) - Derivative(u(x,t), x, 3))",
+  "family": "kdv-burgers",
+  "expected_method": "tanh_sech2",
+  "expected_auxiliary_family": "tanh",
+  "expected_degree_window": [2, 2],
+  "expected_branch_types": ["shock", "solitary"],
+  "required_constraints": ["retain the interplay of dispersive, diffusive, and wave-speed parameters in the accepted branch"],
+  "acceptance_conditions": [
+    "a tanh-family traveling-wave branch passes original-PDE verification for the mixed KdV-Burgers balance",
+    "the selected family is justified by the dispersive balance rather than by Burgers-only intuition",
+    "the report keeps the diffusive correction visible instead of collapsing the case back to pure KdV"
+  ],
+  "known_failure_modes": [
+    "routing the equation into a purely logistic front workflow",
+    "treating the mixed dissipative-dispersive balance as if it were a plain Burgers shock"
+  ],
+  "evidence_snippets": [
+    "The KdV-Burgers benchmark should preserve a tanh-family traveling wave in the current scope.",
+    "The third-order dispersive term still matters even after adding diffusion.",
+    "Exactness remains tied to verification in the original mixed PDE."
+  ]
+}

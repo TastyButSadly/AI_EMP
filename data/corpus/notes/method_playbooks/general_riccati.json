@@ -1,0 +1,73 @@
+{
+  "method_id": "general_riccati",
+  "goal": "Use a Riccati-governed auxiliary profile for shock-like or mixed convective-diffusive traveling waves.",
+  "use_when": [
+    "Burgers-like reductions show convective-diffusive balance",
+    "shock-like or monotone transition layers are expected",
+    "the reduced equation admits a low-degree polynomial in a Riccati profile"
+  ],
+  "avoid_when": [
+    "the equation is dominantly dispersive and solitary-wave oriented",
+    "a logistic front playbook has stronger reaction-diffusion evidence",
+    "the retrieved benchmark is KdV-like rather than Burgers-like"
+  ],
+  "required_preconditions": [
+    "traveling-wave reduction is admissible",
+    "Burgers-like or mixed-convective structure is present",
+    "the Riccati auxiliary branch remains real in the intended regime and the canonical tanh-like branch is interpreted as a Riccati representation, not as a different method family"
+  ],
+  "preferred_equation_classes": ["burgers-like", "mixed-convective", "reaction-diffusion"],
+  "expected_wave_behaviors": ["shock-like", "front-like"],
+  "reduction_requirements": [
+    "retain the convective and diffusive terms in the reduced ODE explicitly",
+    "do not integrate away branch conditions silently"
+  ],
+  "balance_strategy": [
+    "balance the dominant derivative contribution with the convective nonlinearity and keep the result explicit in the trace",
+    "start from a conservative low-degree window and widen only if the algebra requires it"
+  ],
+  "ansatz_template": [
+    "use a polynomial in R(z) with R' = r0 + r1 R + r2 R^2",
+    "recover the canonical Riccati branch only after the algebraic system is solved"
+  ],
+  "parameter_regimes": [
+    "state discriminant and reality conditions for the selected Riccati branch",
+    "keep wave-speed and profile parameters explicit"
+  ],
+  "execution_steps": [
+    "confirm Burgers-like structure from structural inspection",
+    "reduce to a traveling-wave ODE",
+    "derive the degree window from dominant balance",
+    "solve with the Riccati profile and verify exactness in the original PDE"
+  ],
+  "expected_solver_artifacts": [
+    "Burgers-like reduction record",
+    "balance window for the Riccati family",
+    "verified shock-like or front-like branches"
+  ],
+  "verification_checklist": [
+    "verify the reconstructed branch in the original PDE",
+    "report branch reality constraints explicitly",
+    "do not confuse integrated-form agreement with exact verification of the original PDE",
+    "collapse equivalent Riccati rewrites after exact verification"
+  ],
+  "common_failure_modes": [
+    "treating a dispersive solitary wave as a Riccati shock",
+    "hiding discriminant restrictions for the selected branch",
+    "presenting reduced-only agreement as an exact result",
+    "presenting a tanh-shaped Riccati branch as if it belonged to a separate tanh-method family"
+  ],
+  "pivot_signals": [
+    "the retrieved family note is dispersive and tanh-dominant",
+    "the branch table contains no verified nontrivial Riccati family"
+  ],
+  "reporting_rules": [
+    "describe which Riccati branch is canonical and why",
+    "separate verified shock-like families from stationary or trivial branches"
+  ],
+  "evidence_snippets": [
+    "Burgers-like convective-diffusive reductions often fit a Riccati auxiliary law more naturally than a front-oriented logistic scaffold.",
+    "The Bernoulli/Riccati simplest-equation literature treats reality and discriminant constraints as part of the exact solution claim, not as optional commentary.",
+    "Equivalent raw Riccati expressions should be consolidated after exact verification, even when the closed form looks tanh-like."
+  ]
+}
